@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CurrículoIA — Criar Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="formulario.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Currículo<span>IA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#problema">Problema</a></li>
+    <li><a href="index.html#como-funciona">Como funciona</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-user">
+    <span id="nav-nome-form" class="nav-user-name"></span>
+    <a href="dashboard.html" class="nav-cta-outline">Meus currículos</a>
+    <button class="nav-cta-outline" onclick="logout()">Sair</button>
+  </div>
+</nav>
+
+<!-- FORM SECTION -->
+<section id="form-section" class="form-section">
+  <div class="container">
+    <div class="form-header">
+      <span class="section-label">Passo a passo</span>
+      <h1 class="section-title">Preencha seus dados</h1>
+      <p class="section-sub">Quanto mais detalhes você fornecer, melhor será o currículo gerado.</p>
+    </div>
+
+    <!-- STEPS INDICATOR -->
+    <div class="steps-indicator">
+      <div class="step-dot active" data-step="1"><span>1</span><label>Dados Pessoais</label></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="2"><span>2</span><label>Experiência</label></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="3"><span>3</span><label>Formação</label></div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="4"><span>4</span><label>Vaga</label></div>
+    </div>
+
+    <form id="curriculo-form">
+
+      <!-- STEP 1: DADOS PESSOAIS -->
+      <div class="form-step active" id="step-1">
+        <h2 class="step-title">Dados Pessoais</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome completo *</label>
+            <input type="text" id="nome" placeholder="Ex: João Silva" required>
+          </div>
+          <div class="form-group">
+            <label>Cargo desejado / Título profissional *</label>
+            <input type="text" id="cargo" placeholder="Ex: Desenvolvedor Full Stack">
+          </div>
+          <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" id="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" id="telefone" placeholder="(11) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label>Cidade / Estado</label>
+            <input type="text" id="cidade" placeholder="São Paulo, SP">
+          </div>
+          <div class="form-group">
+            <label>LinkedIn (opcional)</label>
+            <input type="text" id="linkedin" placeholder="linkedin.com/in/seuperfil">
+          </div>
+          <div class="form-group full">
+            <label>Resumo profissional (opcional)</label>
+            <textarea id="resumo" rows="3" placeholder="Breve descrição sobre você, seus objetivos e diferenciais..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <span></span>
+          <button type="button" class="btn-primary" onclick="nextStep(1)">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: EXPERIÊNCIA -->
+      <div class="form-step" id="step-2">
+        <h2 class="step-title">Experiência Profissional</h2>
+        <div id="experiencias-container">
+          <div class="exp-block" data-index="0">
+            <div class="block-header">
+              <span class="block-num">Experiência 1</span>
+              <button type="button" class="btn-remove" onclick="removeBlock(this, 'exp')">✕</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Empresa *</label>
+                <input type="text" name="empresa" placeholder="Nome da empresa">
+              </div>
+              <div class="form-group">
+                <label>Cargo *</label>
+                <input type="text" name="cargo_exp" placeholder="Seu cargo">
+              </div>
+              <div class="form-group">
+                <label>Período *</label>
+                <input type="text" name="periodo" placeholder="Jan/2022 – Dez/2023">
+              </div>
+              <div class="form-group">
+                <label>Modalidade</label>
+                <select name="modalidade">
+                  <option value="Presencial">Presencial</option>
+                  <option value="Remoto">Remoto</option>
+                  <option value="Híbrido">Híbrido</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Atividades e conquistas *</label>
+                <textarea name="atividades" rows="4" placeholder="Descreva o que você fazia e quais resultados alcançou. Ex: Gerenciei equipe de 8 pessoas, reduzi custos em 20%, implementei sistema X..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-add" onclick="addExp()">+ Adicionar outra experiência</button>
+        <div class="form-nav">
+          <button type="button" class="btn-secondary" onclick="prevStep(2)">← Voltar</button>
+          <button type="button" class="btn-primary" onclick="nextStep(2)">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: FORMAÇÃO -->
+      <div class="form-step" id="step-3">
+        <h2 class="step-title">Formação Acadêmica</h2>
+        <div id="formacoes-container">
+          <div class="form-block" data-index="0">
+            <div class="block-header">
+              <span class="block-num">Formação 1</span>
+              <button type="button" class="btn-remove" onclick="removeBlock(this, 'form')">✕</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Instituição *</label>
+                <input type="text" name="instituicao" placeholder="Nome da faculdade/escola">
+              </div>
+              <div class="form-group">
+                <label>Curso *</label>
+                <input type="text" name="curso" placeholder="Ex: Ciência da Computação">
+              </div>
+              <div class="form-group">
+                <label>Nível</label>
+                <select name="nivel">
+                  <option>Ensino Médio</option>
+                  <option>Técnico</option>
+                  <option>Graduação</option>
+                  <option>Pós-graduação</option>
+                  <option>MBA</option>
+                  <option>Mestrado</option>
+                  <option>Doutorado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Período</label>
+                <input type="text" name="periodo_form" placeholder="2018 – 2022">
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-add" onclick="addForm()">+ Adicionar outra formação</button>
+
+        <h2 class="step-title" style="margin-top:40px">Habilidades</h2>
+        <div class="form-group full">
+          <label>Habilidades técnicas</label>
+          <input type="text" id="habilidades-tec" placeholder="Ex: JavaScript, Python, Excel, AutoCAD, Photoshop...">
+        </div>
+        <div class="form-group full" style="margin-top:16px">
+          <label>Habilidades comportamentais</label>
+          <input type="text" id="habilidades-comp" placeholder="Ex: Liderança, comunicação, trabalho em equipe...">
+        </div>
+        <div class="form-group full" style="margin-top:16px">
+          <label>Idiomas</label>
+          <input type="text" id="idiomas" placeholder="Ex: Inglês (avançado), Espanhol (básico)">
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn-secondary" onclick="prevStep(3)">← Voltar</button>
+          <button type="button" class="btn-primary" onclick="nextStep(3)">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: VAGA -->
+      <div class="form-step" id="step-4">
+        <h2 class="step-title">Vaga Desejada</h2>
+        <div class="form-group full">
+          <label>Cole a descrição da vaga (opcional mas recomendado)</label>
+          <textarea id="descricao-vaga" rows="6" placeholder="Cole aqui o texto completo da vaga para a qual você está se candidatando. A IA vai adaptar seu currículo com as palavras-chave certas..."></textarea>
+        </div>
+        <div class="form-group full" style="margin-top:16px">
+          <label>Área de atuação *</label>
+          <select id="area">
+            <option value="">Selecione...</option>
+            <option>Tecnologia da Informação</option>
+            <option>Marketing e Comunicação</option>
+            <option>Finanças e Contabilidade</option>
+            <option>Recursos Humanos</option>
+            <option>Vendas e Comercial</option>
+            <option>Engenharia</option>
+            <option>Saúde</option>
+            <option>Educação</option>
+            <option>Direito</option>
+            <option>Logística e Operações</option>
+            <option>Design e Criação</option>
+            <option>Administração</option>
+            <option>Outra</option>
+          </select>
+        </div>
+        <div class="form-nav">
+          <button type="button" class="btn-secondary" onclick="prevStep(4)">← Voltar</button>
+          <button type="button" class="btn-primary btn-gerar" onclick="gerarCurriculo()">
+            <span id="btn-gerar-text">✦ Gerar meu currículo</span>
+            <span id="btn-gerar-loading" style="display:none">Gerando...</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section id="resultado-section" class="resultado-section" style="display:none">
+  <div class="container">
+    <div class="resultado-header">
+      <div>
+        <span class="section-label">Pronto!</span>
+        <h2 class="section-title">Seu currículo foi gerado</h2>
+      </div>
+      <div class="resultado-actions">
+        <button class="btn-secondary" onclick="voltarForm()">← Editar dados</button>
+        <button class="btn-primary" onclick="imprimirCurriculo()">⬇ Baixar / Imprimir</button>
+      </div>
+    </div>
+
+    <!-- AVISO SALVO -->
+    <div id="aviso-salvo" class="aviso-salvo" style="display:none">
+      <span>✦ Currículo salvo na sua conta!</span>
+      <a href="dashboard.html" class="aviso-link">Ver meus currículos →</a>
+    </div>
+
+    <!-- CURRÍCULO VISUAL -->
+    <div id="curriculo-output" class="curriculo-paper">
+      <!-- gerado via JS -->
+    </div>
+  </div>
+</section>
+
+<script src="auth.js"></script>
+<script>
+  // Bloqueia acesso sem login — redireciona para login guardando destino
+  (function() {
+    const s = getSessao();
+    if (!s) {
+      window.location.href = 'login.html?next=formulario.html';
+    }
+  })();
+</script>
+<script src="formulario.js"></script>
+</body>
+</html>

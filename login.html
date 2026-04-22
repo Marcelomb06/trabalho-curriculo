@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CurrículoIA — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Currículo<span>IA</span></a>
+  <ul class="nav-links"></ul>
+  <a id="nav-cadastro-link" href="cadastro.html" class="nav-cta-outline">Criar conta</a>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-glow"></div>
+  <div class="auth-card">
+    <div class="auth-logo">Currículo<span>IA</span></div>
+    <h1 class="auth-title">Bem-vindo de volta</h1>
+    <p class="auth-sub">Acesse seus currículos salvos.</p>
+
+    <form id="form-login" class="auth-form" onsubmit="login(event)">
+      <div class="auth-group">
+        <label>E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" required>
+      </div>
+      <div class="auth-group">
+        <label>Senha</label>
+        <div class="input-eye">
+          <input type="password" id="login-senha" placeholder="Sua senha" required>
+          <button type="button" class="eye-btn" onclick="toggleSenha('login-senha', this)">👁</button>
+        </div>
+      </div>
+
+      <div id="login-erro" class="auth-erro" style="display:none"></div>
+
+      <button type="submit" class="btn-primary btn-auth">Entrar →</button>
+    </form>
+
+    <p class="auth-switch">Não tem conta? <a id="link-cadastro" href="cadastro.html">Criar agora</a></p>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+  const _next = new URLSearchParams(window.location.search).get('next');
+  if (_next) {
+    const enc = encodeURIComponent(_next);
+    document.getElementById('link-cadastro').href = 'cadastro.html?next=' + enc;
+    document.getElementById('nav-cadastro-link').href = 'cadastro.html?next=' + enc;
+  }
+</script>
+</body>
+</html>

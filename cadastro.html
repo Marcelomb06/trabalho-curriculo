@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CurrículoIA — Cadastro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Currículo<span>IA</span></a>
+  <ul class="nav-links"></ul>
+  <a id="nav-login-link" href="login.html" class="nav-cta-outline">Já tenho conta</a>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-glow"></div>
+  <div class="auth-card">
+    <div class="auth-logo">Currículo<span>IA</span></div>
+    <h1 class="auth-title">Crie sua conta</h1>
+    <p class="auth-sub">Salve e acesse seus currículos de qualquer lugar.</p>
+
+    <form id="form-cadastro" class="auth-form" onsubmit="cadastrar(event)">
+      <div class="auth-group">
+        <label>Nome completo</label>
+        <input type="text" id="cad-nome" placeholder="João Silva" required>
+      </div>
+      <div class="auth-group">
+        <label>E-mail</label>
+        <input type="email" id="cad-email" placeholder="seu@email.com" required>
+      </div>
+      <div class="auth-group">
+        <label>Senha</label>
+        <div class="input-eye">
+          <input type="password" id="cad-senha" placeholder="Mínimo 6 caracteres" required>
+          <button type="button" class="eye-btn" onclick="toggleSenha('cad-senha', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-group">
+        <label>Confirmar senha</label>
+        <div class="input-eye">
+          <input type="password" id="cad-confirma" placeholder="Repita a senha" required>
+          <button type="button" class="eye-btn" onclick="toggleSenha('cad-confirma', this)">👁</button>
+        </div>
+      </div>
+
+      <div id="cad-erro" class="auth-erro" style="display:none"></div>
+
+      <button type="submit" class="btn-primary btn-auth">Criar conta →</button>
+    </form>
+
+    <p class="auth-switch">Já tem conta? <a id="link-login" href="login.html">Entrar</a></p>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+  const _next = new URLSearchParams(window.location.search).get('next');
+  if (_next) {
+    const enc = encodeURIComponent(_next);
+    document.getElementById('link-login').href = 'login.html?next=' + enc;
+    document.getElementById('nav-login-link').href = 'login.html?next=' + enc;
+  }
+</script>
+</body>
+</html>

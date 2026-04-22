@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CurrículoIA — Seu consultor de carreira com IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Currículo<span>IA</span></a>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#tecnologia">Tecnologia</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div id="nav-auth-area"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Powered by IA Generativa</div>
+      <h1>Seu currículo ideal para cada <span class="highlight">vaga</span></h1>
+      <p class="hero-sub">A IA que age como consultor de carreira: interroga, reescreve e garante sua aprovação nos filtros corporativos (ATS).</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="irParaApp()">Otimizar meu currículo →</button>
+        <button class="btn-secondary" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Ver como funciona</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-chip chip1">✦ Aprovado pelo ATS</div>
+      <div class="resume-card">
+        <div class="resume-header">
+          <div class="resume-avatar"></div>
+          <div>
+            <div class="resume-name">Ana Rodrigues</div>
+            <div class="resume-title">Gerente de Projetos · São Paulo</div>
+          </div>
+          <div class="ats-badge">ATS ✓</div>
+        </div>
+        <div class="resume-section-title">Experiência</div>
+        <div class="resume-lines">
+          <div class="line long"></div>
+          <div class="line medium"></div>
+          <div class="line short"></div>
+        </div>
+        <div class="ai-suggestion">
+          Reduziu o tempo de entrega em 34% ao implementar metodologia ágil em equipe de 12 pessoas, resultando em economia de R$ 180k anuais.
+        </div>
+        <div class="resume-section-title">Habilidades</div>
+        <div class="resume-lines">
+          <div class="line medium"></div>
+          <div class="line short"></div>
+        </div>
+      </div>
+      <div class="floating-chip chip2">⚡ Reescrita em 2 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problem" id="problema">
+  <div class="container">
+    <span class="section-label">O problema</span>
+    <h2 class="section-title">Por que bons profissionais são reprovados</h2>
+    <p class="section-sub">Sistemas automáticos descartam currículos antes de qualquer humano lê-los.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon red">🤖</div>
+        <h3>Filtros ATS implacáveis</h3>
+        <p>Sistemas corporativos (ATS) varrem os currículos buscando palavras-chave exatas. Se você não usou o termo que o robô espera, você é descartado automaticamente.</p>
+      </div>
+      <div class="problem-card" style="transition-delay:0.1s">
+        <div class="problem-icon yellow">📝</div>
+        <h3>Descrições vagas</h3>
+        <p>"Trabalhei com projetos" não convence ninguém. Recrutadores e algoritmos querem métricas reais: porcentagens, economias, prazos cumpridos, escalas de equipe.</p>
+      </div>
+      <div class="problem-card" style="transition-delay:0.2s">
+        <div class="problem-icon blue">🎯</div>
+        <h3>Currículo genérico</h3>
+        <p>Um currículo enviado para 50 vagas diferentes sem adaptação é ignorado. Cada vaga pede um posicionamento diferente — e fazer isso manualmente é inviável.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container">
+    <span class="section-label">Como funciona</span>
+    <h2 class="section-title">Três etapas, resultado profissional</h2>
+    <p class="section-sub">Sem precisar dominar IA. Sem prompts complexos. Só responder perguntas.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Você envia os dados</h3>
+        <p>Cole sua experiência atual e a descrição da vaga desejada. Pode ser um texto bagunçado — a IA entende.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>A IA te interroga</h3>
+        <p>Como um recrutador experiente, o sistema faz perguntas cirúrgicas para extrair resultados e métricas que você esqueceu de mencionar.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Currículo + explicação</h3>
+        <p>Você recebe o currículo reescrito para aquela vaga específica, junto com a justificativa de cada mudança feita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGIA -->
+<section class="tech" id="tecnologia">
+  <div class="container">
+    <span class="section-label">Tecnologia</span>
+    <h2 class="section-title">IA que não inventa, não genraliza e não erra</h2>
+    <p class="section-sub">Três técnicas avançadas de engenharia de prompt rodando no backend.</p>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-card-accent c1"></div>
+        <span class="tech-tag t1">Role Prompting</span>
+        <h3>Mentalidade de recrutador</h3>
+        <p>A IA é instruída a agir como um Especialista Sênior em Aquisição de Talentos. Análises críticas, feedbacks francos, foco em aprovação corporativa real.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-accent c2"></div>
+        <span class="tech-tag t2">Maieutic Prompting</span>
+        <h3>Questionamento socrático</h3>
+        <p>Em vez de reformatar um texto fraco, a IA faz perguntas investigativas que extraem seus melhores resultados. Transforma "trabalhei com X" em realizações mensuráveis.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-accent c3"></div>
+        <span class="tech-tag t3">Chain of Verification</span>
+        <h3>Zero invenções</h3>
+        <p>Antes de gerar o texto final, a IA cria perguntas de verificação e checa suas próprias respostas. Garante que o currículo seja 100% fiel à sua experiência real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENCHMARK -->
+<section id="benchmark">
+  <div class="container">
+    <span class="section-label">Comparativo</span>
+    <h2 class="section-title">Como nos comparamos</h2>
+    <p class="section-sub">Ferramentas atuais resolvem metade do problema. Nós unificamos os dois mundos.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ferramenta</th>
+            <th>Reescrita profunda</th>
+            <th>Amigável ao ATS</th>
+            <th>Fácil de usar</th>
+            <th>Explica mudanças</th>
+            <th>Gratuito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Canva</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>LinkedIn IA</td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="partial">~</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="cross">✕</span></td>
+          </tr>
+          <tr>
+            <td>Zety</td>
+            <td><span class="partial">~</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="cross">✕</span></td>
+          </tr>
+          <tr>
+            <td>ChatGPT</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="partial">~</span></td>
+            <td><span class="cross">✕</span></td>
+            <td><span class="partial">~</span></td>
+            <td><span class="partial">~</span></td>
+          </tr>
+          <tr class="highlight">
+            <td>CurrículoIA ✦</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <span class="section-label">Depoimentos</span>
+    <h2 class="section-title">Quem já usou</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Mandei currículo para 30 vagas sem retorno. Usei o CurrículoIA, adaptei para uma vaga específica e fui chamado para entrevista em 3 dias."</p>
+        <div class="testi-author">
+          <svg class="testi-avatar" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#1c2a3a"/><circle cx="19" cy="15" r="7" fill="#4ade80" opacity="0.6"/><ellipse cx="19" cy="34" rx="12" ry="8" fill="#4ade80" opacity="0.3"/></svg>
+          <div>
+            <div class="testi-name">Lucas M.</div>
+            <div class="testi-role">Desenvolvedor Backend · São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"A parte das perguntas foi surpreendente — eu nem lembrava de resultados que tinha alcançado. O currículo ficou irreconhecível, muito mais forte."</p>
+        <div class="testi-author">
+          <svg class="testi-avatar" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#1a2a2a"/><circle cx="19" cy="15" r="7" fill="#22d3ee" opacity="0.6"/><ellipse cx="19" cy="34" rx="12" ry="8" fill="#22d3ee" opacity="0.3"/></svg>
+          <div>
+            <div class="testi-name">Camila F.</div>
+            <div class="testi-role">Gerente de Marketing · Belo Horizonte</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Estava em transição de carreira e não sabia como posicionar minha experiência. O assistente me fez as perguntas certas e entendi como me apresentar."</p>
+        <div class="testi-author">
+          <svg class="testi-avatar" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#1e1a2a"/><circle cx="19" cy="15" r="7" fill="#a78bfa" opacity="0.6"/><ellipse cx="19" cy="34" rx="12" ry="8" fill="#a78bfa" opacity="0.3"/></svg>
+          <div>
+            <div class="testi-name">Rafael S.</div>
+            <div class="testi-role">Analista Financeiro → Product Manager</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <span class="section-label">Dúvidas</span>
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          A IA inventa informações no meu currículo?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Não. Usamos Chain of Verification, uma técnica que força a IA a checar suas próprias respostas antes de gerar o texto final. Tudo que aparece no currículo é baseado estritamente no que você informou.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Preciso saber usar inteligência artificial?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">De jeito nenhum. Você só precisa responder as perguntas que o sistema faz — como uma conversa. Todo o trabalho técnico acontece por trás.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Funciona para qualquer área profissional?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim. O sistema analisa a descrição da vaga que você fornece e adapta o currículo de acordo com o vocabulário e as expectativas daquela área específica, seja TI, saúde, finanças, marketing ou qualquer outra.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O que é um ATS e por que ele importa?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">ATS (Applicant Tracking System) é um software usado pela maioria das grandes empresas para filtrar currículos automaticamente antes de qualquer humano vê-los. Se seu currículo não tiver as palavras-chave certas, ele é descartado na triagem inicial.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          O resultado final é um arquivo para download?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim. Ao final do processo, você recebe o currículo formatado pronto para envio, junto com um resumo explicando cada mudança que foi feita e por quê.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="comecar">
+  <div class="cta-bg"></div>
+  <div class="container cta-container">
+    <span class="section-label cta-label">Comece agora</span>
+    <h2 class="section-title">Seu próximo emprego começa com o currículo certo</h2>
+    <p class="section-sub">Gratuito. Sem cadastro para começar. Resultado em minutos.</p>
+    <div class="cta-form">
+      <input type="email" class="cta-input" placeholder="seu@email.com" id="cta-email">
+      <button class="btn-primary" onclick="irParaFormulario()">Começar →</button>
+    </div>
+    <p class="cta-note">Sem spam. Cancele quando quiser.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Currículo<span>IA</span></div>
+  <div class="footer-links">
+    <a href="#">Política de Privacidade</a>
+    <a href="#">Termos de Uso</a>
+    <a href="#">Contato</a>
+    <a href="#">Blog</a>
+  </div>
+  <div class="footer-copy">© 2025 CurrículoIA. Todos os direitos reservados.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
